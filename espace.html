@@ -1,0 +1,299 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Budget Malin · Ton espace</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141414'/%3E%3Ctext x='32' y='45' font-family='Arial' font-weight='900' font-size='34' text-anchor='middle' fill='%23E8357A'%3EB%3C/text%3E%3C/svg%3E"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>[hidden]{display:none!important}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101010);--ink:light-dark(#141414,#f4f4f4);--soft:light-dark(#5a5a5a,#b5b5b5);--rose:#E8357A;--pale:light-dark(#FCE4EE,#2a1420);--line:light-dark(#e6e6e6,#2c2c2c);--card:light-dark(#fff,#181818)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Poppins',system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1140px;margin:0 auto}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.02em}.logo span{color:var(--rose)}
+.hello{color:var(--soft);font-size:15px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.tabs button{font:600 15px 'Poppins',sans-serif;padding:10px 20px;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;gap:28px;align-items:start}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+.today{background:#141414;color:#fff;border-radius:22px;padding:clamp(22px,3vw,36px);position:relative;overflow:hidden}
+.today::after{content:attr(data-n);position:absolute;right:-10px;bottom:-40px;font-size:clamp(160px,22vw,260px);font-weight:800;color:var(--rose);opacity:.9;line-height:1;pointer-events:none}
+.today>*{position:relative;z-index:1}
+.pill{display:inline-block;background:var(--rose);color:#fff;font-size:14px;font-weight:600;padding:5px 12px;border-radius:999px}
+.today h1{font-size:clamp(28px,3.6vw,42px);line-height:1.08;letter-spacing:-.02em;margin:16px 0 14px;max-width:13em}
+.today p{color:#d6d6d6;max-width:30em;margin:0 0 18px}
+.read{background:rgba(255,255,255,.08);border-radius:14px;padding:14px 16px;max-width:26em;margin-bottom:12px}
+.read b{color:#ff8ab8;display:block;font-size:14px;font-weight:600}
+.read button{background:none;border:0;color:#fff;font:600 16px 'Poppins',sans-serif;text-decoration:underline;padding:4px 0;cursor:pointer;text-align:left}
+.tip{font-size:15px;color:#cfcfcf;max-width:26em;margin-bottom:22px}
+.tip b{color:#fff}
+.actions{display:flex;gap:10px;flex-wrap:wrap;max-width:60%}
+@media(max-width:600px){.actions{max-width:none}}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;border:0;font:600 16px 'Poppins',sans-serif;cursor:pointer;background:var(--rose);color:#fff}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+.btn:focus-visible,.cal button:focus-visible,.tabs button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.done-msg{margin-top:14px;font-weight:600;color:#ff8ab8;min-height:1.5em}
+.side h2{font-size:20px;margin:0 0 10px}
+.prog{background:var(--pale);border-radius:18px;padding:20px 22px;margin-bottom:22px}
+.prog .num{font-size:40px;font-weight:800;line-height:1;white-space:nowrap}
+.prog .num small{font-size:16px;font-weight:500;color:var(--soft)}
+.bar{height:12px;background:var(--card);border-radius:6px;margin:14px 0 8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--rose);border-radius:6px;transition:width .4s}
+.prog p{margin:0;color:var(--soft);font-size:14px}
+.cal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.cal button{aspect-ratio:1;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14px 'Poppins',sans-serif;cursor:pointer}
+.cal button.ok{background:var(--rose);border-color:var(--rose);color:#fff}
+.cal button.now{border:2.5px solid var(--ink)}
+.cal button.sel{box-shadow:0 0 0 3px var(--pale),0 0 0 5px var(--rose)}
+.cal button.locked{opacity:.4}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin-top:12px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--rose)}
+.legend span.n::before{background:var(--card);border:2px solid var(--ink)}
+.setup{border-top:1px solid var(--line);margin-top:22px;padding-top:18px;font-size:14px;color:var(--soft)}
+.setup label{display:block;margin-bottom:6px}
+.setup input{font:16px 'Poppins',sans-serif;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.setup .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.link{background:none;border:0;color:var(--rose);font:600 14px 'Poppins',sans-serif;cursor:pointer;padding:8px 0}
+.book{display:grid;gap:28px}
+@media(min-width:900px){.book{grid-template-columns:260px minmax(0,1fr)}}
+.toc{position:sticky;top:16px;align-self:start;display:grid;gap:4px}
+.toc button{text-align:left;font:500 15px 'Poppins',sans-serif;padding:10px 14px;border-radius:12px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.toc button b{color:var(--rose);margin-right:8px}
+.toc button[aria-current=true]{background:var(--pale);font-weight:600}
+@media(max-width:899px){.toc{position:static;grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;padding-bottom:6px}}
+.chapter{max-width:42em;font-size:17px}
+.chapter h2{font-size:clamp(28px,3.4vw,38px);line-height:1.1;letter-spacing:-.02em;margin:4px 0 18px}
+.chapter h3{font-size:19px;margin:26px 0 8px}
+.chapter .kick{color:var(--rose);font-weight:600;font-size:14px}
+.chapter ul,.chapter ol{padding-left:22px}.chapter li{margin-bottom:8px}
+.box{background:var(--pale);border-left:4px solid var(--rose);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0}
+.dark{background:#141414;color:#fff;border-radius:14px;padding:16px 20px;margin:18px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0 18px}
+th{background:#141414;color:#fff;text-align:left;padding:10px 12px;font-weight:600}
+td{border-bottom:1px solid var(--line);padding:8px 12px;vertical-align:middle}
+td input{width:100%;min-width:5.5em;font:16px 'Poppins',sans-serif;padding:6px 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:30px;flex-wrap:wrap}
+.nav button{font:600 15px 'Poppins',sans-serif;padding:10px 18px;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.sheet{margin-bottom:34px}
+.sheet h3{font-size:20px;margin:0 0 4px}
+.sheet p{color:var(--soft);margin:0 0 8px;font-size:15px}
+.saved{color:var(--soft);font-size:14px}
+footer{color:var(--soft);font-size:13px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+</style></head><body>
+<header class="band" style="padding-block:18px;border-bottom:1px solid var(--line)"><div class="wrap">
+  <div class="logo">Budget <span>Malin</span> · ton espace</div>
+  <div class="hello" id="hello"></div>
+</div></header>
+
+<main class="band"><div class="wrap">
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t-mission" aria-selected="true" data-v="mission">Ma mission</button>
+    <button role="tab" id="t-guide" aria-selected="false" data-v="guide">Le guide</button>
+    <button role="tab" id="t-fiches" aria-selected="false" data-v="fiches">Mes fiches</button>
+  </div>
+
+  <section id="v-mission">
+    <div class="grid">
+      <div class="today" id="today" data-n="1" aria-live="polite">
+        <span class="pill" id="pill">Jour 1 · Aujourd'hui</span>
+        <h1 id="title"></h1>
+        <p id="desc"></p>
+        <div class="read"><b>À lire aujourd'hui</b><button type="button" id="readBtn"></button></div>
+        <div class="tip" id="tip"></div>
+        <div class="actions">
+          <button class="btn" id="doneBtn" type="button">J'ai fait ma mission</button>
+          <button class="btn ghost" id="todayBtn" type="button" hidden>Revenir à aujourd'hui</button>
+        </div>
+        <div class="done-msg" id="msg"></div>
+      </div>
+      <aside class="side">
+        <div class="prog">
+          <div class="num" id="count">0 <small>/ 30 missions faites</small></div>
+          <div class="bar"><i id="fill" style="width:0"></i></div>
+          <p id="encour"></p>
+        </div>
+        <h2>Tes 30 jours</h2>
+        <div class="cal" id="cal" role="group" aria-label="Calendrier des 30 jours"></div>
+        <div class="legend"><span>Mission faite</span><span class="n">Aujourd'hui</span></div>
+        <div class="setup">
+          <label for="start">Date de début de ton défi</label>
+          <div class="row"><input type="date" id="start"><button class="link" id="reset" type="button">Tout recommencer</button></div>
+          <div id="resetAsk" hidden style="margin-top:8px">Effacer tes coches et recommencer au jour 1 ? <button class="link" id="resetYes" type="button">Oui, recommencer</button> · <button class="link" id="resetNo" type="button">Annuler</button></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="v-guide" hidden>
+    <div class="book">
+      <nav class="toc" id="toc" aria-label="Chapitres"></nav>
+      <article class="chapter" id="chapter"></article>
+    </div>
+  </section>
+
+  <section id="v-fiches" hidden>
+    <h2 style="font-size:clamp(28px,3.4vw,38px);letter-spacing:-.02em;margin:0 0 6px">Mes fiches</h2>
+    <p class="saved" style="margin:0 0 24px">Ce que tu écris ici est gardé sur cet appareil, dans ce navigateur.</p>
+    <div id="sheets"></div>
+  </section>
+</div></main>
+
+<footer class="band" style="padding-block:24px;border-top:1px solid var(--line)"><div class="wrap">Ta progression et tes fiches sont enregistrées sur cet appareil. Conseils d'ordre général, ne constituant pas un conseil financier personnalisé. © 2026 Budget Malin, réservé aux acheteuses du guide.</div></footer>
+
+<script>
+{
+const C = [
+ ["Pourquoi ton argent disparaît", `<p>Le 5 du mois, le compte est rempli. Le 20, on se demande ce qui s'est passé. Ce n'est presque jamais une seule grosse dépense : ce sont des dizaines de petites sorties d'argent qu'on ne voit plus.</p>
+<h3>Les 3 pièges les plus courants</h3><ol><li><b>Les dépenses invisibles.</b> Abonnements oubliés, frais bancaires, livraisons, petits cafés, achats en un clic. Pris un par un, ils semblent minuscules. Additionnés sur un an, ils représentent souvent des centaines d'euros.</li><li><b>Pas de plan avant le mois.</b> Sans décider à l'avance où va l'argent, on dépense d'abord et on épargne « ce qui reste ». Et il ne reste rien.</li><li><b>Les contrats jamais revus.</b> Assurance, forfait téléphone, box internet, énergie : on signe une fois et on paie le même prix, ou plus, pendant des années.</li></ol>
+<div class="dark"><b>Le calcul qui fait mal :</b> 3 € par jour de petites dépenses non prévues, c'est 90 € par mois et 1 095 € par an. Sur 5 ans : près de 5 500 €.</div>
+<h3>La bonne nouvelle</h3><p>Tu n'as pas besoin de gagner plus pour commencer à respirer. Tu as besoin de voir clair, de décider à l'avance et de couper les fuites. Pas de privation extrême, pas de tableur compliqué : une méthode simple que tu peux tenir dans la durée.</p>`],
+ ["La photo de ton argent", `<p>Avant de changer quoi que ce soit, il faut savoir où tu en es. Cette étape prend environ une heure, une seule fois.</p>
+<h3>1. Récupère tes 3 derniers relevés</h3><p>Télécharge depuis ton appli bancaire les relevés des trois derniers mois. Trois mois, c'est assez pour voir les dépenses qui reviennent et celles qui ne tombent pas tous les mois.</p>
+<h3>2. Surligne avec 4 couleurs</h3><div class="scroll"><table><tr><th>Couleur</th><th>Catégorie</th><th>Exemples</th></tr><tr><td>Rose</td><td>Charges fixes</td><td>Loyer, crédit, assurance, électricité, internet, téléphone</td></tr><tr><td>Jaune</td><td>Vie courante</td><td>Courses, essence, transports, pharmacie</td></tr><tr><td>Vert</td><td>Plaisirs</td><td>Restos, sorties, vêtements, livraisons, loisirs</td></tr><tr><td>Bleu</td><td>Abonnements</td><td>Streaming, applis, salle de sport, magazines</td></tr></table></div>
+<h3>3. Fais les totaux</h3><p>Additionne chaque couleur, puis divise par 3 pour obtenir ta moyenne mensuelle. Note les résultats dans la fiche n°1, onglet « Mes fiches ».</p>
+<div class="box"><b>Règle d'or :</b> aucun jugement. Le but n'est pas de culpabiliser, c'est d'avoir des chiffres vrais.</div>
+<h3>4. La question qui change tout</h3><p>Pour chaque dépense en vert et en bleu, demande-toi : « Si je ne l'avais pas, est-ce qu'elle me manquerait vraiment ? » Marque d'une croix celles qui ne te manqueraient pas. C'est ta première liste d'économies.</p>`],
+ ["La règle 50 / 30 / 20", `<p>Tu prends ce qui arrive sur ton compte chaque mois, après impôts, et tu le divises en trois parts.</p>
+<div class="scroll"><table><tr><th>Part</th><th>Pour quoi</th><th>Sur 1 800 €</th></tr><tr><td><b>50 %</b> Besoins</td><td>Logement, factures, courses, transport, assurances</td><td>900 €</td></tr><tr><td><b>30 %</b> Envies</td><td>Sorties, shopping, loisirs, abonnements plaisir</td><td>540 €</td></tr><tr><td><b>20 %</b> Avenir</td><td>Épargne, coussin de sécurité, remboursement de dettes</td><td>360 €</td></tr></table></div>
+<h3>Et si mes besoins dépassent 50 % ?</h3><p>C'est très fréquent, surtout avec un loyer élevé. Ajuste les pourcentages : 60 / 30 / 10, voire 70 / 20 / 10 au début. L'important est d'avoir une part « avenir », même petite, et de la verser en premier.</p>
+<div class="dark"><b>Le secret : se payer en premier.</b> Programme un virement automatique vers ton épargne le jour où ton salaire arrive, pas à la fin du mois. Ce que tu ne vois pas sur ton compte courant, tu ne le dépenses pas.</div>
+<h3>Exemple concret</h3><p>Léa gagne 1 600 € par mois. Son loyer et ses factures font 950 €, soit presque 60 %. Elle choisit 60 / 30 / 10 : 960 € pour les besoins, 480 € pour les envies, 160 € d'épargne automatique le 1er du mois. En un an, elle aura mis de côté 1 920 € sans y penser.</p>`],
+ ["Les 4 enveloppes", `<p>La règle 50/30/20 dit combien. Les enveloppes disent comment ne pas dépasser : chaque euro a une mission avant même d'être dépensé.</p>
+<ul><li><b>Enveloppe 1 — Factures :</b> tout ce qui est prélevé automatiquement. Elle reste sur ton compte principal.</li><li><b>Enveloppe 2 — Vie courante :</b> courses, essence, pharmacie. Divise le montant par 4 et fixe-toi un plafond par semaine.</li><li><b>Enveloppe 3 — Plaisirs :</b> l'argent que tu as le droit de dépenser sans culpabiliser. Quand elle est vide, on attend le mois suivant.</li><li><b>Enveloppe 4 — Avenir :</b> virée automatiquement sur un livret d'épargne dès que le salaire arrive.</li></ul>
+<h3>Version numérique</h3><p>Beaucoup de banques en ligne permettent de créer des sous-comptes ou « coffres » gratuits. Un coffre = une enveloppe. Sinon, ouvre un deuxième compte ou une carte prépayée pour les plaisirs.</p>
+<h3>Version papier</h3><p>Retire en liquide le budget « vie courante » et « plaisirs » de la semaine et mets-le dans des enveloppes. Payer en espèces rend chaque dépense concrète.</p>
+<div class="box"><b>Astuce :</b> à la fin du mois, ce qui reste dans l'enveloppe Plaisirs part directement dans l'enveloppe Avenir.</div>`],
+ ["Couper les fuites : 12 postes", `<p>C'est là que se trouvent les économies les plus rapides, souvent sans rien changer à ta vie de tous les jours. Garde tes contrats sous la main et prends un après-midi.</p>
+<ol><li><b>Les abonnements.</b> Liste tous les prélèvements récurrents. Résilie ceux que tu n'as pas utilisés le mois dernier. Pour le streaming, garde-en un seul à la fois et alterne.</li><li><b>Le forfait mobile.</b> Regarde ta consommation réelle. Les forfaits sans engagement à petits prix sont souvent bien moins chers, pour le même réseau.</li><li><b>La box internet.</b> Les prix augmentent souvent après la première année. Compare et appelle ton opérateur : annoncer que tu comptes partir suffit parfois à obtenir une baisse.</li><li><b>Les assurances auto et habitation.</b> En France, après un an de contrat, tu peux les résilier à tout moment (loi Hamon). Fais faire 2 ou 3 devis chaque année.</li><li><b>L'assurance de prêt immobilier.</b> Tu peux en changer à tout moment depuis la loi Lemoine. L'économie peut être importante.</li><li><b>Les frais bancaires.</b> Vérifie la ligne « frais » : tenue de compte, carte, commissions. Les banques en ligne proposent souvent un compte gratuit sous conditions.</li><li><b>L'énergie.</b> Compare avec le comparateur officiel et gratuit du médiateur national de l'énergie. Baisse le chauffage de 1 °C, éteins les veilles, lave à 30 °C.</li><li><b>Les livraisons de repas.</b> Un repas livré coûte souvent le double. Fixe-toi une limite, par exemple une fois par mois.</li><li><b>Les achats impulsifs.</b> Règle des 48 heures : tout achat non prévu au-dessus de 30 € attend deux jours. Supprime ta carte enregistrée sur les sites.</li><li><b>La salle de sport.</b> Moins de 4 séances par mois ? Pense salle à bas prix, séances en ligne gratuites, course à pied.</li><li><b>La voiture.</b> Regroupe tes trajets, vérifie les pneus, compare le prix du carburant, pense au covoiturage.</li><li><b>Les cadeaux et fêtes.</b> Divise ton budget annuel (anniversaires, Noël, rentrée) par 12 et mets cette somme de côté chaque mois.</li></ol>
+<div class="dark">Note tes économies dans la fiche n°2, onglet « Mes fiches ».</div>`],
+ ["Les courses moins chères", `<p>Les courses sont souvent le plus gros poste après le logement, et celui où l'on a le plus de marge semaine après semaine.</p>
+<h3>Avant d'aller au magasin</h3><ul><li>Fais l'inventaire du frigo et des placards.</li><li>Planifie les repas de la semaine, même 4 sur 7.</li><li>Écris une liste et tiens-t'en à elle.</li><li>Mange avant de partir : on achète plus quand on a faim.</li></ul>
+<h3>Dans le magasin</h3><ul><li>Compare le prix au kilo, pas le prix du paquet.</li><li>Essaie les marques distributeur.</li><li>Regarde en haut et en bas des rayons : les produits les plus chers sont à hauteur des yeux.</li><li>Méfie-toi des promotions sur des produits que tu n'avais pas prévus.</li></ul>
+<h3>À la maison</h3><ul><li>Cuisine en plus grande quantité et congèle des portions.</li><li>Garde un repas « fond de frigo » par semaine.</li><li>Utilise les applis anti-gaspillage pour des paniers à prix réduit.</li></ul>
+<div class="box"><b>Défi drive :</b> commande tes courses en drive pendant un mois. Tu vois le total en temps réel et tu évites les achats d'impulsion.</div>`],
+ ["Ton coussin de sécurité", `<p>Une panne, une réparation, une facture imprévue : sans réserve, ces coups durs finissent en découvert ou en crédit. L'objectif souvent conseillé est de 3 à 6 mois de dépenses essentielles. Avance par paliers :</p>
+<div class="scroll"><table><tr><th>Palier</th><th>Objectif</th><th>Ce que ça permet</th></tr><tr><td>1</td><td>500 €</td><td>Absorber la plupart des petites urgences</td></tr><tr><td>2</td><td>1 mois de dépenses</td><td>Ne plus être à découvert à cause d'un imprévu</td></tr><tr><td>3</td><td>3 mois de dépenses</td><td>Faire face à une baisse de revenus temporaire</td></tr><tr><td>4</td><td>6 mois de dépenses</td><td>Une vraie liberté de choix</td></tr></table></div>
+<h3>Où le ranger ?</h3><p>Sur un livret d'épargne réglementé, comme le Livret A ou le LDDS : l'argent reste disponible à tout moment, sans risque de perte. Jamais sur le compte courant.</p>
+<h3>Comment le remplir plus vite</h3><ul><li>Le virement automatique du jour de paie.</li><li>Toutes les économies trouvées au chapitre 5.</li><li>Une partie des rentrées exceptionnelles : prime, remboursement, vente d'objets.</li></ul>
+<div class="box"><b>Règle simple :</b> le coussin sert uniquement aux vraies urgences. Les vacances et les soldes ont leur propre enveloppe.</div>`],
+ ["Les dettes, sans paniquer", `<p>Crédit conso, paiement en plusieurs fois, découvert : beaucoup de gens en ont. L'essentiel est d'avoir un plan clair pour en sortir.</p>
+<h3>1. Fais la liste complète</h3><p>Pour chaque dette, note le montant restant, la mensualité et le taux d'intérêt. Même les petits paiements fractionnés. Utilise la fiche n°5.</p>
+<h3>2. Choisis ta méthode</h3><ul><li><b>La boule de neige :</b> rembourse d'abord la plus petite dette, en payant le minimum sur les autres. Chaque dette soldée motive pour la suivante.</li><li><b>L'avalanche :</b> rembourse d'abord la dette au taux le plus élevé. C'est la méthode qui coûte le moins d'intérêts.</li></ul><p>Quand une dette est soldée, sa mensualité s'ajoute au remboursement de la suivante.</p>
+<h3>3. Arrête de creuser</h3><p>Pas de nouveau paiement en plusieurs fois pendant que tu rembourses. Si tu es souvent à découvert, demande à ta banque une alerte de solde.</p>
+<div class="dark"><b>Si la situation devient trop lourde,</b> n'attends pas. En France, les Points conseil budget aident gratuitement à faire le point, et la Banque de France gère les dossiers de surendettement.</div>`],
+ ["Le défi des 30 jours", `<p>Une action par jour, environ un quart d'heure. Ton onglet « Ma mission » te donne celle du jour et la partie du guide à lire. Coche chaque mission faite : à la fin du mois, ton budget est en place.</p><ol id="dayList"></ol>`],
+ ["Tes fiches à remplir", `<p>Les 5 fiches du guide sont dans l'onglet « Mes fiches ». Tu peux les remplir directement : ce que tu écris est gardé sur ton appareil.</p><ul><li>Fiche n°1 — La photo de mon argent</li><li>Fiche n°2 — Mes fuites colmatées</li><li>Fiche n°3 — Mon budget du mois</li><li>Fiche n°4 — Mes objectifs d'épargne</li><li>Fiche n°5 — Mes dettes</li></ul><button class="btn" type="button" data-go="fiches">Ouvrir mes fiches</button>`],
+ ["Et maintenant ?", `<p>Tu as tout ce qu'il faut : une photo claire de ton argent, une répartition, des enveloppes, une liste d'économies et un coussin qui grandit chaque mois.</p><p>Le plus important n'est pas d'être parfaite, c'est de <b>recommencer chaque mois</b>. Un mois raté n'efface pas les progrès : reprends la fiche n°3 et continue.</p>
+<div class="dark"><b>Tes 3 réflexes à garder pour toujours</b><ol><li>Je me paie en premier, le jour de la paie.</li><li>Chaque euro a une enveloppe avant d'être dépensé.</li><li>Une fois par an, je revois tous mes contrats.</li></ol></div><p>Bravo d'avoir pris ton argent en main.</p>`]
+];
+const D = [
+ ["Télécharge tes 3 derniers relevés","Va dans ton appli bancaire et télécharge les relevés des trois derniers mois. Mets-les dans un même dossier.",1,"Trois mois, c'est assez pour voir les dépenses qui ne tombent pas tous les mois."],
+ ["Surligne tes dépenses en 4 couleurs","Rose pour les charges fixes, jaune pour la vie courante, vert pour les plaisirs, bleu pour les abonnements.",1,"Aucun jugement : le but est d'avoir des chiffres vrais."],
+ ["Calcule tes moyennes du mois","Additionne chaque couleur, divise par 3, et note les résultats dans la fiche n°1.",1,"Marque d'une croix chaque dépense qui ne te manquerait pas."],
+ ["Choisis ta répartition","50/30/20, ou 60/30/10 si ton loyer est élevé. Calcule le montant de chaque part.",2,"L'important est d'avoir une part avenir, même petite."],
+ ["Ouvre ton livret d'épargne","Un Livret A, un LDDS ou un coffre dans ton appli bancaire.",6,"Jamais sur le compte courant : tu finirais par le dépenser."],
+ ["Programme ton virement automatique","Un virement vers ton épargne le jour où ton salaire arrive.",2,"Commence petit si besoin : 20 € par mois, c'est déjà 240 € par an."],
+ ["Bilan de la semaine 1","Relis tes chiffres et note ce qui t'a surprise.",0,"Une semaine de faite : tu vois enfin clair."],
+ ["Crée tes 4 enveloppes","Factures, vie courante, plaisirs, avenir. En coffres dans ton appli ou en vraies enveloppes.",3,"Fixe un plafond par semaine pour la vie courante."],
+ ["Liste tous tes abonnements","Note chaque prélèvement qui revient tous les mois et son prix.",4,"Pense aux petits : applis, stockage en ligne, magazines."],
+ ["Résilie ce qui ne te manquerait pas","Résilie les abonnements que tu n'as pas utilisés le mois dernier.",4,"Pour le streaming, garde-en un seul à la fois et alterne."],
+ ["Planifie tes repas de la semaine","Choisis au moins 4 repas et fais ta liste de courses.",5,"Fais l'inventaire du frigo avant d'écrire la liste."],
+ ["Fais tes courses avec une liste stricte","Rien hors de la liste. Compare le prix au kilo.",5,"Mange avant de partir : on achète plus quand on a faim."],
+ ["Compare ton forfait mobile","Regarde ta consommation réelle et compare avec les forfaits sans engagement.",4,"Même réseau, souvent bien moins cher."],
+ ["Bilan de la semaine 2","Tes enveloppes ont-elles tenu ? Note ce que tu changes.",3,"Ce qui reste dans l'enveloppe plaisirs part dans l'épargne."],
+ ["Vérifie tes frais bancaires","Cherche la ligne « frais » sur ton relevé : tenue de compte, carte, commissions.",4,"Additionne-les sur un an : c'est souvent étonnant."],
+ ["Fais 2 devis d'assurance","Auto ou habitation : demande deux devis et compare.",4,"Après un an de contrat, tu peux changer à tout moment."],
+ ["Compare ton offre d'électricité","Utilise le comparateur officiel et gratuit du médiateur de l'énergie.",4,"Baisser le chauffage de 1 °C fait déjà une différence."],
+ ["Supprime ta carte des sites marchands","Retire ta carte enregistrée de tous les sites où tu achètes.",4,"Applique la règle des 48 heures pour tout achat non prévu."],
+ ["Liste 5 objets à revendre","Vêtements, déco, jeux, appareils dont tu ne te sers plus.",6,"Ce qui dort dans un placard peut remplir ton coussin."],
+ ["Mets-les en vente","Prends de belles photos et publie tes annonces.",6,"L'argent des ventes va directement sur ton livret."],
+ ["Bilan de la semaine 3","Combien d'économies as-tu trouvées ? Remplis la fiche n°2.",4,"Multiplie l'économie du mois par 12 : voilà ton gain sur un an."],
+ ["Liste tes dettes","Montant restant, mensualité et taux pour chacune, dans la fiche n°5. Si tu n'en as pas, passe à demain.",7,"Note aussi les paiements en plusieurs fois."],
+ ["Choisis ta méthode de remboursement","Boule de neige (la plus petite d'abord) ou avalanche (le taux le plus élevé d'abord).",7,"Une dette soldée : sa mensualité passe à la suivante."],
+ ["Calcule ton budget cadeaux et fêtes","Anniversaires, Noël, rentrée : additionne tout sur l'année.",4,"Divise par 12 : c'est ce que tu mets de côté chaque mois."],
+ ["Programme le virement « cadeaux »","Un virement mensuel automatique vers un coffre dédié.",4,"Fini les mois de décembre dans le rouge."],
+ ["Une journée sans aucune dépense","Aujourd'hui, zéro achat. Tu utilises ce que tu as déjà.",0,"Remarque chaque envie d'acheter : c'est très instructif."],
+ ["Cuisine en double et congèle","Prépare un plat en grande quantité et congèle des portions.",5,"Une portion congelée, c'est une livraison évitée."],
+ ["Verse tes économies sur ton livret","Toutes les économies trouvées ce mois-ci partent sur ton épargne.",6,"Premier palier à viser : 500 €."],
+ ["Prépare ton budget du mois prochain","Remplis la fiche n°3 avec tes enveloppes pour le mois qui vient.",9,"Tu fais maintenant ton budget avant le mois, pas après."],
+ ["Célèbre ta réussite","30 jours de faits. Fais-toi plaisir avec ton enveloppe plaisirs.",10,"Recommence chaque mois avec la fiche n°3."]
+];
+const F = [
+ ["Fiche n°1 — La photo de mon argent","Tes moyennes sur 3 mois.",["Catégorie","Mois 1","Mois 2","Mois 3","Moyenne"],["Revenus","Charges fixes","Vie courante","Plaisirs","Abonnements","Reste"]],
+ ["Fiche n°2 — Mes fuites colmatées","Ce que tu paies, le nouveau prix et l'économie sur un an.",["Poste","Je paie / mois","Nouveau prix","Économie / an"],["Abonnements","Forfait mobile","Box internet","Assurances","Assurance de prêt","Frais bancaires","Énergie","Livraisons","Achats impulsifs","Sport","Voiture","Cadeaux et fêtes","Total"]],
+ ["Fiche n°3 — Mon budget du mois","Tes enveloppes, semaine par semaine.",["Enveloppe","Prévu","Sem. 1","Sem. 2","Sem. 3","Sem. 4","Reste"],["Factures","Vie courante","Plaisirs","Avenir"]],
+ ["Fiche n°4 — Mes objectifs d'épargne","Ce que tu vises et quand.",["Objectif","Montant visé","Par mois","Date visée"],["Coussin de sécurité","","",""]],
+ ["Fiche n°5 — Mes dettes","Pour choisir l'ordre de remboursement.",["Dette","Restant","Mensualité","Taux","Ordre"],["","","",""]]
+];
+const KEY='budgetmalin-v1', FKEY='budgetmalin-fiches-v1';
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return {}}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S=load(KEY);
+if(!S.start){S.start=ymd(new Date());S.done=[];store(KEY,S);}
+if(!Array.isArray(S.done))S.done=[];
+let FV=load(FKEY);
+function todayIndex(){const t=new Date();t.setHours(0,0,0,0);const n=Math.floor((t-parse(S.start))/864e5);return Math.max(0,Math.min(29,n));}
+let sel=todayIndex(), chap=0;
+
+function view(v){
+  ['mission','guide','fiches'].forEach(x=>{$('v-'+x).hidden=x!==v;$('t-'+x).setAttribute('aria-selected',x===v);});
+  window.scrollTo({top:0});
+}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)view(b.dataset.v);});
+
+function render(){
+  const ti=todayIndex(), d=D[sel], done=S.done.includes(sel);
+  $('today').dataset.n=sel+1;
+  $('pill').textContent=`Jour ${sel+1}`+(sel===ti?" · Aujourd'hui":sel<ti?" · Passé":" · À venir");
+  $('title').textContent=d[0];$('desc').textContent=d[1];
+  $('readBtn').textContent=`Chapitre ${d[2]+1} · ${C[d[2]][0]}`;
+  $('tip').innerHTML='<b>Astuce :</b> ';$('tip').append(d[3]);
+  $('doneBtn').textContent=done?'Mission faite, annuler':"J'ai fait ma mission";
+  $('todayBtn').hidden=sel===ti;
+  $('msg').textContent=done?'Bravo, une étape de plus !':'';
+  const c=S.done.length;
+  $('count').innerHTML=`${c} <small>/ 30 missions faites</small>`;
+  $('fill').style.width=(c/30*100)+'%';
+  $('encour').textContent=c===0?"Ta première mission t'attend.":c<10?'Beau départ, continue comme ça.':c<20?'Tu es lancée, continue !':c<30?'La dernière ligne droite !':'Défi terminé. Bravo !';
+  $('cal').innerHTML=D.map((x,i)=>`<button type="button" data-i="${i}" class="${S.done.includes(i)?'ok':''} ${i===ti?'now':''} ${i===sel?'sel':''} ${i>ti?'locked':''}" aria-label="Jour ${i+1}${S.done.includes(i)?', fait':''}">${i+1}</button>`).join('');
+  const days=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+  $('hello').textContent=`Nous sommes ${days[new Date().getDay()]} · jour ${ti+1} de ton défi`;
+  $('start').value=S.start;
+}
+function renderChap(){
+  $('toc').innerHTML=C.map((c,i)=>`<button type="button" data-c="${i}" aria-current="${i===chap}"><b>${String(i+1).padStart(2,'0')}</b>${esc(c[0])}</button>`).join('');
+  $('chapter').innerHTML=`<div class="kick">Chapitre ${chap+1} sur ${C.length}</div><h2>${esc(C[chap][0])}</h2>${C[chap][1]}<div class="nav">${chap>0?`<button type="button" data-c="${chap-1}">← ${esc(C[chap-1][0])}</button>`:'<span></span>'}${chap<C.length-1?`<button type="button" data-c="${chap+1}">${esc(C[chap+1][0])} →</button>`:''}</div>`;
+  const dl=$('dayList'); if(dl) dl.innerHTML=D.map(d=>`<li>${esc(d[0])}</li>`).join('');
+}
+function openChap(i){chap=i;renderChap();view('guide');}
+$('readBtn').addEventListener('click',()=>openChap(D[sel][2]));
+$('v-guide').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){chap=+b.dataset.c;renderChap();window.scrollTo({top:0});return;}const g=e.target.closest('[data-go]');if(g)view(g.dataset.go);});
+
+function renderSheets(){
+  $('sheets').innerHTML=F.map((f,fi)=>{
+    const rows=f[3].map((r,ri)=>`<tr><td>${r?esc(r):`<input aria-label="${esc(f[2][0])} ${ri+1}" data-k="${fi}-${ri}-0">`}</td>${f[2].slice(1).map((h,ci)=>`<td><input aria-label="${esc(h)}" data-k="${fi}-${ri}-${ci+1}"></td>`).join('')}</tr>`).join('');
+    return `<div class="sheet"><h3>${esc(f[0])}</h3><p>${esc(f[1])}</p><div class="scroll"><table><tr>${f[2].map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${rows}</table></div></div>`;
+  }).join('');
+  $('sheets').querySelectorAll('input').forEach(i=>{i.value=FV[i.dataset.k]||'';});
+}
+$('sheets').addEventListener('input',e=>{const i=e.target;if(i.dataset.k){FV[i.dataset.k]=i.value;store(FKEY,FV);}});
+
+$('cal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sel=+b.dataset.i;render();$('today').scrollIntoView({behavior:'smooth',block:'start'});});
+$('doneBtn').addEventListener('click',()=>{S.done=S.done.includes(sel)?S.done.filter(x=>x!==sel):[...S.done,sel];store(KEY,S);render();});
+$('todayBtn').addEventListener('click',()=>{sel=todayIndex();render();});
+$('start').addEventListener('change',e=>{if(e.target.value){S.start=e.target.value;store(KEY,S);sel=todayIndex();render();}});
+$('reset').addEventListener('click',()=>{$('resetAsk').hidden=false;});
+$('resetNo').addEventListener('click',()=>{$('resetAsk').hidden=true;});
+$('resetYes').addEventListener('click',()=>{S={start:ymd(new Date()),done:[]};store(KEY,S);sel=0;$('resetAsk').hidden=true;render();});
+render();renderChap();renderSheets();
+}
+</script>
+</body></html>
