@@ -20,9 +20,9 @@ button:hover{background:#cf2468}.note{color:#999;font-size:13px;text-align:cente
 </style></head><body><div class="wrap">
 <span class="tag">Appel découverte · gratuit</span>
 <h1>Réserve ton <span>appel gratuit</span></h1>
-<p class="lead">Réponds à ces quelques questions (2 minutes). Je les lis avant notre appel pour t'aider au mieux, puis je te recontacte sous 48 h pour fixer le jour et l'heure.</p>
+<p class="lead">Réponds à ces quelques questions (2 minutes). Je les lis avant notre appel pour t'aider au mieux, et choisis le créneau qui t'arrange : je te le confirme ensuite.</p>
 <form action="https://formsubmit.co/esra.moreau35@gmail.com" method="POST">
-<input type="hidden" name="_subject" value="Nouvelle demande d'appel découverte">
+<input type="hidden" name="_subject" value="Nouvel appel découverte réservé">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
 <input type="hidden" name="_next" value="https://esramoreau35-sys.github.io/budget-malin/appel-merci">
@@ -32,6 +32,14 @@ button:hover{background:#cf2468}.note{color:#999;font-size:13px;text-align:cente
 <input type="text" name="Prénom et nom" placeholder="Ton prénom et ton nom" required>
 <input type="email" name="email" placeholder="Ton adresse e-mail" required>
 <input type="tel" name="Téléphone" placeholder="Ton numéro de téléphone" required></div></div>
+
+<div class="q"><h2>Choisis ton créneau pour l'appel <small>(environ 20 min)</small></h2>
+<select name="Jour souhaité" id="jour" required style="width:100%;font:15px 'Poppins',sans-serif;padding:12px 14px;border:2px solid #f0c6d6;border-radius:12px;background:#fff;color:#141414;margin-bottom:10px"><option value="">Choisis un jour</option></select>
+<label class="opt"><input type="radio" name="Heure souhaitée" value="20h30" required>20h30</label>
+<label class="opt"><input type="radio" name="Heure souhaitée" value="21h00">21h00</label>
+<label class="opt"><input type="radio" name="Heure souhaitée" value="21h30">21h30</label>
+<label class="opt"><input type="radio" name="Heure souhaitée" value="22h00">22h00</label>
+<p style="font-size:13px;color:#777;margin:6px 0 0">Je te confirme ton créneau par e-mail ou par message.</p></div>
 
 <div class="q"><h2>1. Où en es-tu aujourd'hui ?</h2>
 <label class="opt"><input type="radio" name="Où en es-tu" value="Pas encore d'idée" required>Je n'ai pas encore d'idée</label>
@@ -72,4 +80,7 @@ button:hover{background:#cf2468}.note{color:#999;font-size:13px;text-align:cente
 
 <button type="submit">Je réserve mon appel gratuit</button>
 <p class="note">Appel gratuit et sans engagement. Tes réponses restent entre nous.</p>
-</form></div></body></html>
+</form></div><script>
+(function(){const sel=document.getElementById('jour');const j=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];const m=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+let d=new Date();d.setDate(d.getDate()+1);let n=0;while(n<10){const w=d.getDay();if(w>=1&&w<=5){const t=j[w]+' '+d.getDate()+' '+m[d.getMonth()];const o=document.createElement('option');o.value=t;o.textContent=t.charAt(0).toUpperCase()+t.slice(1);sel.appendChild(o);n++}d.setDate(d.getDate()+1)}})();
+</script></body></html>
