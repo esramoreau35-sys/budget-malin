@@ -175,7 +175,7 @@ const pick=()=>{const tot=lots.reduce((s,o)=>s+o.w,0);let x=Math.random()*tot;fo
 const played=e=>{try{return JSON.parse(localStorage.getItem("roue-elan")||"[]").includes(e)}catch(_){return false}};
 const save=e=>{try{const a=JSON.parse(localStorage.getItem("roue-elan")||"[]");a.push(e);localStorage.setItem("roue-elan",JSON.stringify(a))}catch(_){}};
 
-const API="";
+const API="https://script.google.com/macros/s/AKfycbxmMOu71kUi1ozYt65K4L_m9r8WIGzJogso8zm2xul0IKMsjyELHOjxJXpQumYykG1HUQ/exec";
 if(!API)$("demo").hidden=false;
 const msgs={deja:"Tu as déjà joué avec cette adresse e-mail.",champs:"Vérifie ton prénom et ton e-mail.",quota:"Trop de participantes aujourd'hui : reviens demain !",occupe:"Beaucoup de monde en ce moment, réessaie dans un instant.",serveur:"Petit souci technique, réessaie dans un instant.",format:"Petit souci technique, réessaie dans un instant."};
 const reset=()=>{busy=false;btn.disabled=false;btn.textContent="Je tourne la roue"};
