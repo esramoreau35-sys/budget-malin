@@ -141,7 +141,7 @@ footer b{color:var(--pink)}
 {
 const lots=[
  {s:"E-book",l:"Trouve ton idée",t:"E-book « Trouve ton idée de projet en ligne »",d:"Le guide en 5 étapes pour enfin choisir ton idée.",w:15},
- {s:"Planning",l:"Contenu 30 jours",t:"Planning de contenu 30 jours",d:"Une idée de vidéo par jour, prête à filmer.",w:15},
+ {s:"Contenu",l:"30 jours",t:"Planning de contenu 30 jours",d:"Une idée de vidéo par jour, prête à filmer.",w:15},
  {s:"Liste",l:"50 accroches",t:"50 accroches vidéo",d:"Les phrases qui arrêtent le scroll dès les 2 premières secondes.",w:15},
  {s:"Bon",l:"100 € offerts",t:"Bon de 100 € sur l'accompagnement",d:"Ton code ROUE100, valable 30 jours sur l'accompagnement individuel.",w:8},
  {s:"Checklist",l:"1er produit",t:"Checklist « Lancer son premier produit numérique »",d:"Toutes les étapes à cocher, de l'idée à la première vente.",w:15},
@@ -158,9 +158,10 @@ lots.forEach((o,i)=>{
   const a0=i*A,a1=a0+A,[x0,y0]=pt(a0,r),[x1,y1]=pt(a1,r),m=a0+A/2;
   const fill=o.big?"#111":fills[i],ink=o.big?"#e8467c":inks[i];
   g+=`<path d="M${cx} ${cy}L${x0.toFixed(1)} ${y0.toFixed(1)}A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}Z" fill="${fill}" stroke="#e8467c" stroke-width="2"/>`;
-  g+=`<g transform="rotate(${m} ${cx} ${cy})" fill="${ink}" font-family="Poppins,sans-serif" text-anchor="middle">`+
-     `<text x="${cx}" y="${cy-148}" font-size="11" font-weight="500" opacity=".85">${o.s}</text>`+
-     `<text x="${cx}" y="${cy-128}" font-size="14" font-weight="800">${o.l}</text></g>`;
+  const tr=m<180?`rotate(${m-90} ${cx} ${cy})`:`rotate(${m+90} ${cx} ${cy})`,x=m<180?372:28,anc=m<180?"end":"start";
+  g+=`<g transform="${tr}" fill="${ink}" font-family="Poppins,sans-serif" text-anchor="${anc}">`+
+     `<text x="${x}" y="198" font-size="16" font-weight="700">${o.l}</text>`+
+     `<text x="${x}" y="215" font-size="11" font-weight="500" opacity=".85">${o.s}</text></g>`;
 });
 document.getElementById("wheel").innerHTML=g;
 let d="";for(let i=0;i<24;i++){const [x,y]=pt(i*15,196);d+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="${i%2?"#fff":"#e8467c"}"/>`}
