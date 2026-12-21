@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Roue cadeaux Elan by Esra</title>
-<meta name="claude:search" content="Une roue cadeaux en rose, noir et blanc : la visiteuse entre son prénom et son e-mail, coche la case, puis fait tourner la roue pour gagner un lot de marketing digital (e-book, planning, checklist, bon de réduction ou appel offert). On dirait une roue de la fortune ou un jeu de grattage marketing, avec les règles du jeu affichées en dessous.">
+<meta name="claude:search" content="Une roue cadeaux en blanc cassé, or et noir : la visiteuse entre son prénom et son e-mail, coche la case, puis fait tourner la roue pour gagner un lot de marketing digital (e-book, planning, checklist, bon de réduction ou appel offert). On dirait une roue de la fortune ou un jeu de grattage marketing, avec les règles du jeu affichées en dessous.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Lora:ital,wght@1,500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--pink:#e8467c;--pinkl:light-dark(#fce4ec,#3a1a26);--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f4f4f4);--soft:light-dark(#555,#b9b9b9);--card:light-dark(#fff,#1a1a1a);--line:light-dark(#f2c3d3,#4a2a36)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--pink:#C9A24B;--gold2:#E2C98A;--pinkl:#F6EFE2;--bg:#F1EDE8;--ink:#1A1714;--soft:#6B6158;--card:#fff;--line:#E2C98A;--bronze:#8C6A3A}
+
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
 h1,h2{line-height:1.05;margin:0}
 button,input{font:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -20,16 +20,18 @@ button,input{font:inherit}
 <body>
 
 <style>
-.top{background:#111;color:#fff;padding:40px 20px 120px;position:relative;overflow:hidden;text-align:center}
-.top::after{content:"";position:absolute;width:340px;height:340px;border:44px solid var(--pink);border-radius:50%;right:-120px;top:-150px}
+.top{background:var(--bg);color:var(--ink);padding:40px 20px 120px;position:relative;overflow:hidden;text-align:center}
+.top::after{content:"";position:absolute;width:340px;height:340px;border:44px solid var(--gold2);border-radius:50%;right:-120px;top:-150px;box-shadow:0 10px 30px rgba(140,106,58,.25)}
 .top::before{content:"";position:absolute;width:200px;height:200px;border:30px solid var(--pink);border-radius:50%;left:-90px;bottom:-110px}
-.brand{font-weight:700;font-size:15px;color:var(--pink);margin-bottom:14px;position:relative;z-index:1}
-.top h1{font-size:clamp(32px,6vw,50px);font-weight:800;position:relative;z-index:1}
-.top p{max-width:560px;margin:14px auto 0;color:#d9d9d9;font-weight:300;position:relative;z-index:1}
+.brand{display:inline-block;font-weight:700;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--bronze);border:1.5px solid var(--pink);border-radius:999px;padding:6px 18px;margin-bottom:14px;position:relative;z-index:1}
+.top h1{font-size:clamp(32px,6vw,54px);font-weight:900;text-transform:uppercase;letter-spacing:-1px;position:relative;z-index:1}
+.top h1 em{font-family:Lora,serif;font-style:italic;font-weight:500;text-transform:none;letter-spacing:0;color:var(--bronze);display:block;font-size:.62em;margin-top:8px}.g1{background:linear-gradient(160deg,#B8893A,#E2C98A 55%,#B8893A);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(max-width:600px){.top::after{width:220px;height:220px;border-width:26px;right:-110px;top:-120px;opacity:.6}.top::before{opacity:.6}}
+.top p{max-width:560px;margin:14px auto 0;color:var(--soft);font-weight:400;position:relative;z-index:1}
 </style>
 <header class="top">
   <div class="brand">Elan by Esra</div>
-  <h1>Tourne la roue,<br>gagne ton cadeau</h1>
+  <h1><span class="g1">T</span>ourne la roue<em>gagne ton cadeau</em></h1>
   <p>Gratuit, sans achat. Laisse ton e-mail, fais tourner la roue et repars avec une ressource pour lancer ton projet en ligne.</p>
 </header>
 
@@ -39,27 +41,27 @@ button,input{font:inherit}
 .wheelbox{position:relative;max-width:520px;width:100%;margin:0 auto;aspect-ratio:1}
 .wheelbox svg{width:100%;height:100%;display:block}
 #wheel{transition:transform 5.2s cubic-bezier(.12,.8,.12,1);transform-origin:50% 50%}
-.pointer{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:20px solid transparent;border-right:20px solid transparent;border-top:38px solid var(--pink);filter:drop-shadow(0 3px 3px rgba(0,0,0,.35));z-index:3}
-.hub{position:absolute;inset:0;margin:auto;width:20%;height:20%;border-radius:50%;background:#111;border:6px solid var(--pink);display:grid;place-items:center;color:#fff;font-weight:800;font-size:clamp(11px,2.2vw,15px);text-align:center;line-height:1.1}
-.panel{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 18px 40px rgba(0,0,0,.12)}
-.panel h2{font-size:26px;font-weight:800;margin-bottom:6px}
+.pointer{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:20px solid transparent;border-right:20px solid transparent;border-top:38px solid #1A1714;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35));z-index:3}
+.hub{position:absolute;inset:0;margin:auto;width:20%;height:20%;border-radius:50%;background:#1A1714;border:6px solid var(--pink);display:grid;place-items:center;color:#F1EDE8;font-weight:800;font-size:clamp(11px,2.2vw,15px);text-align:center;line-height:1.1}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 18px 40px rgba(0,0,0,.12)}
+.panel h2{font-size:26px;font-weight:900;text-transform:uppercase;margin-bottom:6px}
 .panel .sub{color:var(--soft);margin:0 0 18px;font-size:15px}
 label.f{display:block;font-weight:500;font-size:14px;margin:12px 0 6px}
 .panel input[type=text],.panel input[type=email]{width:100%;font-size:16px;padding:13px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
 .panel input:focus-visible,.spin:focus-visible,.again:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 .ck{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:14px 0 4px;color:var(--soft)}
 .ck input{width:20px;height:20px;accent-color:var(--pink);flex:none;margin-top:2px}
-.spin{width:100%;margin-top:18px;min-height:54px;border:0;border-radius:999px;background:var(--pink);color:#fff;font-weight:700;font-size:18px;cursor:pointer;transition:transform .15s}
+.spin{width:100%;margin-top:18px;min-height:54px;border:0;border-radius:999px;background:#1A1714;color:#F1EDE8;font-weight:700;font-size:18px;cursor:pointer;transition:transform .15s}
 .spin:hover{transform:translateY(-2px)}
 .spin:disabled{opacity:.55;cursor:default;transform:none}
-.err{color:var(--pink);font-size:14px;min-height:22px;margin-top:8px}
+.err{color:#A3542B;font-size:14px;min-height:22px;margin-top:8px}
 .note{font-size:13px;color:var(--soft);margin-top:4px}
 </style>
 <main class="game">
   <div class="wheelbox">
     <div class="pointer" aria-hidden="true"></div>
     <svg viewBox="0 0 400 400" role="img" aria-label="Roue avec 8 cadeaux">
-      <circle cx="200" cy="200" r="198" fill="#111"/>
+      <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B8893A"/><stop offset=".5" stop-color="#E2C98A"/><stop offset="1" stop-color="#B8893A"/></linearGradient></defs><circle cx="200" cy="200" r="198" fill="url(#gg)"/>
       <g id="wheel"></g>
       <g id="dots"></g>
     </svg>
@@ -83,13 +85,13 @@ label.f{display:block;font-weight:500;font-size:14px;margin:12px 0 6px}
 
 <style>
 .lots{max-width:1080px;margin:56px auto 0;padding:0 16px}
-.lots h2{font-size:clamp(26px,4vw,34px);font-weight:800;margin-bottom:18px}
+.lots h2{font-size:clamp(26px,4vw,34px);font-weight:900;text-transform:uppercase;margin-bottom:18px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-.lot{border-radius:16px;padding:18px;background:var(--pinkl);display:flex;gap:14px;align-items:center}
+.lot{border-radius:16px;padding:18px;background:#fff;border:1.5px solid var(--line);display:flex;gap:14px;align-items:center}
 .lot b{display:block;font-size:15px;line-height:1.3}
 .lot span{font-size:13px;color:var(--soft)}
-.lot i{flex:none;width:42px;height:42px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:15px}
-.lot.big{background:#111;color:#fff}.lot.big span{color:#f7b6cb}.lot.big i{background:var(--pink)}
+.lot i{flex:none;width:42px;height:42px;border-radius:50%;background:var(--pink);color:#1A1714;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:15px}
+.lot.big{background:#1A1714;color:#F1EDE8;border-color:var(--pink)}.lot.big span{color:var(--gold2)}.lot.big i{background:var(--pink)}
 </style>
 <section class="lots">
   <h2>Les 8 cadeaux à gagner</h2>
@@ -101,7 +103,7 @@ label.f{display:block;font-weight:500;font-size:14px;margin:12px 0 6px}
 .rules h2{font-size:20px;font-weight:700;margin-bottom:10px}
 .rules ul{margin:0;padding-left:20px;color:var(--soft);font-size:14px;columns:2 320px;column-gap:40px}
 .rules li{margin-bottom:6px;break-inside:avoid}
-footer{background:#111;color:#fff;text-align:center;padding:22px 16px;font-size:14px}
+footer{background:#1A1714;color:#F1EDE8;text-align:center;padding:22px 16px;font-size:14px}
 footer b{color:var(--pink)}
 </style>
 <section class="rules">
@@ -121,12 +123,12 @@ footer b{color:var(--pink)}
 <style>
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;place-items:center;padding:16px;z-index:10}
 .modal.on{display:grid}
-.win{background:#111;color:#fff;border-radius:24px;max-width:440px;width:100%;padding:34px 26px;text-align:center;border:3px solid var(--pink);animation:pop .4s ease}
+.win{background:#F1EDE8;color:#1A1714;border-radius:24px;max-width:440px;width:100%;padding:34px 26px;text-align:center;border:3px solid var(--pink);animation:pop .4s ease}
 @keyframes pop{from{transform:scale(.85);opacity:0}}
-.win .k{color:var(--pink);font-weight:700;font-size:14px}
+.win .k{color:var(--bronze);letter-spacing:2px;text-transform:uppercase;font-weight:700;font-size:14px}
 .win h2{font-size:clamp(28px,6vw,38px);font-weight:800;margin:8px 0 12px}
-.win p{color:#ddd;font-size:15px;margin:0 0 20px}
-.again{min-height:48px;padding:0 26px;border-radius:999px;border:2px solid var(--pink);background:transparent;color:#fff;font-weight:600;cursor:pointer}
+.win p{color:var(--soft);font-size:15px;margin:0 0 20px}
+.again{min-height:48px;padding:0 26px;border-radius:999px;border:0;background:#1A1714;color:#F1EDE8;font-weight:600;cursor:pointer}
 </style>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="wt">
   <div class="win">
@@ -150,21 +152,21 @@ const lots=[
  {s:"Gros lot",l:"Appel offert",t:"Appel stratégie de 30 min offert",d:"Le gros lot ! 30 minutes avec Esra pour repartir avec tes 3 prochaines actions.",w:2,big:1}
 ];
 const N=lots.length,A=360/N,cx=200,cy=200,r=190;
-const fills=["#e8467c","#111111","#ffffff","#111111","#e8467c","#111111","#ffffff","#e8467c"];
-const inks=["#fff","#fff","#111","#fff","#fff","#fff","#111","#fff"];
+const fills=["#C9A24B","#1A1714","#ffffff","#1A1714","#C9A24B","#1A1714","#ffffff","#C9A24B"];
+const inks=["#1A1714","#F1EDE8","#1A1714","#F1EDE8","#1A1714","#F1EDE8","#1A1714","#1A1714"];
 const pt=(a,rr)=>{const t=(a-90)*Math.PI/180;return [cx+rr*Math.cos(t),cy+rr*Math.sin(t)]};
 let g="";
 lots.forEach((o,i)=>{
   const a0=i*A,a1=a0+A,[x0,y0]=pt(a0,r),[x1,y1]=pt(a1,r),m=a0+A/2;
-  const fill=o.big?"#111":fills[i],ink=o.big?"#e8467c":inks[i];
-  g+=`<path d="M${cx} ${cy}L${x0.toFixed(1)} ${y0.toFixed(1)}A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}Z" fill="${fill}" stroke="#e8467c" stroke-width="2"/>`;
+  const fill=o.big?"#1A1714":fills[i],ink=o.big?"#E2C98A":inks[i];
+  g+=`<path d="M${cx} ${cy}L${x0.toFixed(1)} ${y0.toFixed(1)}A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}Z" fill="${fill}" stroke="#E2C98A" stroke-width="2"/>`;
   const tr=m<180?`rotate(${m-90} ${cx} ${cy})`:`rotate(${m+90} ${cx} ${cy})`,x=m<180?372:28,anc=m<180?"end":"start";
-  g+=`<g transform="${tr}" fill="${ink}" font-family="Poppins,sans-serif" text-anchor="${anc}">`+
+  g+=`<g transform="${tr}" fill="${ink}" font-family="Montserrat,sans-serif" text-anchor="${anc}">`+
      `<text x="${x}" y="198" font-size="16" font-weight="700">${o.l}</text>`+
      `<text x="${x}" y="215" font-size="11" font-weight="500" opacity=".85">${o.s}</text></g>`;
 });
 document.getElementById("wheel").innerHTML=g;
-let d="";for(let i=0;i<24;i++){const [x,y]=pt(i*15,196);d+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="${i%2?"#fff":"#e8467c"}"/>`}
+let d="";for(let i=0;i<24;i++){const [x,y]=pt(i*15,196);d+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="${i%2?"#fff":"#1A1714"}"/>`}
 document.getElementById("dots").innerHTML=d;
 
 document.getElementById("grid").innerHTML=lots.map((o,i)=>`<div class="lot${o.big?" big":""}"><i>${i+1}</i><div><b>${o.t}</b><span>${o.big?"Gros lot, très rare":o.s}</span></div></div>`).join("");
